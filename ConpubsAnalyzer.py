@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import List
+import html
 
 from ConSeries import ConSeriesPage
 from FTP import FTP
@@ -60,19 +61,22 @@ def DownloadMainConlist() -> list[NameLinkCounts]:
     if file is None:
         return []
 
-    table, rest=FindBracketedText2(file, "fanac-table", caseInsensitive=True)
-    tbody, _=FindBracketedText2(table, "tbody", caseInsensitive=True)
+    table, _=FindBracketedText2(file, "fanac-table", caseInsensitive=True)
 
+    # Read every convention link inside the table, in document order. This is independent of the layout
+    # (old single-column <table>, current multi-column list, any number of columns or dividers): dividers
+    # have no <a> and are naturally skipped.
     listOfConSeries=[]
+    rest=table
     while True:
-        tr, tbody=FindBracketedText2(tbody, "tr", caseInsensitive=True)
-        if tr == "":
+        a, rest=FindBracketedText2(rest, "a", caseInsensitive=True, includeBrackets=True)
+        if a == "":
             break
-        td, _=FindBracketedText2(tr, "td", caseInsensitive=True)
-        if "----" in td:
-            continue  # Skip over dividing lines
-        _, link, text, _=FindLinkInString(td)
-        listOfConSeries.append(NameLinkCounts(Name=text, URL=link))
+        _, link, text, _=FindLinkInString(a)
+        if link == "":
+            continue
+        # ConEditor HTML-escapes the name and href on write (e.g. '&'->'&amp;'), so undo that here
+        listOfConSeries.append(NameLinkCounts(Name=html.unescape(text.strip()), URL=html.unescape(link)))
 
     return listOfConSeries
 
