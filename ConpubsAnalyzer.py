@@ -75,6 +75,8 @@ def DownloadMainConlist() -> list[NameLinkCounts]:
         _, link, text, _=FindLinkInString(a)
         if link == "":
             continue
+        if text.strip().lower().startswith(("xxx", "yyy", "zzz")):
+            continue    # Skip test con series (ConEditor hides these on the page)
         # ConEditor HTML-escapes the name and href on write (e.g. '&'->'&amp;'), so undo that here
         listOfConSeries.append(NameLinkCounts(Name=html.unescape(text.strip()), URL=html.unescape(link)))
 
