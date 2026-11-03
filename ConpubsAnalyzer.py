@@ -31,7 +31,7 @@ def main():
     listOfConSeries=DownloadMainConlist()
     #listOfConSeries=[x for x in listOfConSeries if "Worldcon" in x.name]#  or "Khan" in x .name]
 
-    FTP().SetLogging(False)
+    FTP().LoggingOff()
 
     # Walk the list of ConSeries, loading each in turn
     cpc=ConpubsCounts()
