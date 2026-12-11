@@ -49,6 +49,10 @@ def main():
 
     Log("\nGrand Total: "+cpc.Debug(), isError=True)
 
+    # Write just the grand-total line (the totals for the various kinds of document in conpubs) to its own file
+    with open("Conpubs Statistics.txt", "w", encoding="utf-8") as statsfile:
+        statsfile.write("Grand Total: "+cpc.Debug()+"\n")
+
 
 ###############################################################################
 
