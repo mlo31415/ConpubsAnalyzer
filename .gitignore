@@ -1,0 +1,5 @@
+/venv/
+.idea/
+
+# Credentials — never commit
+FTP Credentials*.json
