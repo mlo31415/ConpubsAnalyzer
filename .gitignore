@@ -1,5 +1,10 @@
 /venv/
 .idea/
 
+# Build artifacts
+/build/
+/dist/
+__pycache__/
+
 # Credentials — never commit
 FTP Credentials*.json
